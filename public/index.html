@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birlikte İzle — aynı anda, aynı hikâyede</title>
+<style>
+:root{--bg:#09090e;--panel:#15141d;--muted:#aaa3b4;--pink:#e6a6bb;--line:#302735;--white:#f7eff3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#39202f 0,transparent 48%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,sans-serif;min-height:100vh}
+main{max-width:1100px;margin:auto;padding:34px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:44px}.brand{letter-spacing:.16em;font-size:12px;color:var(--pink);text-transform:uppercase}.status{font-size:12px;color:var(--muted)}.hero{text-align:center;margin:38px auto 30px}.eyebrow{color:var(--pink);letter-spacing:.24em;text-transform:uppercase;font-size:10px}.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(38px,7vw,68px);line-height:1.05;margin:14px 0}.hero p{color:#b9adba;max-width:520px;margin:0 auto;line-height:1.7;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.85fr);gap:18px}.panel{background:linear-gradient(145deg,#191720,#100f16);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 18px 60px #0005}.screen{background:#050508;border-radius:13px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;position:relative}.screen video{width:100%;height:100%;object-fit:contain;background:#000}.empty{text-align:center;padding:20px}.empty .moon{font-size:34px;color:var(--pink)}.empty h2{font:24px Georgia,serif;font-weight:400;margin:10px 0}.empty p{font-size:12px;color:var(--muted);line-height:1.6}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.controls{margin-top:16px;justify-content:space-between}.btn{border:1px solid #59404e;background:#241b25;color:var(--white);border-radius:10px;padding:11px 15px;cursor:pointer;font-size:12px}.btn.primary{background:var(--pink);border-color:var(--pink);color:#21141b;font-weight:700}.btn:disabled{opacity:.45;cursor:not-allowed}input{background:#0c0b11;border:1px solid var(--line);color:var(--white);border-radius:9px;padding:11px 12px;min-width:0;width:100%;outline:none}input:focus{border-color:var(--pink)}label{font-size:11px;color:var(--muted);display:block;margin:0 0 7px}.field{margin-bottom:13px}.side h3{font:20px Georgia,serif;font-weight:400;margin:0 0 15px}.side .sub{font-size:11px;color:var(--muted);line-height:1.6;margin:-7px 0 18px}.people{display:flex;gap:8px;align-items:center;font-size:12px;color:#d8cbd4;margin:12px 0 20px}.dot{width:7px;height:7px;border-radius:50%;background:#5e5a62}.dot.on{background:#8fc6a6;box-shadow:0 0 10px #8fc6a6}.chat{height:190px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px;background:#0d0c12;margin-bottom:10px}.msg{font-size:12px;line-height:1.5;margin:0 0 9px;overflow-wrap:anywhere}.msg b{color:var(--pink);font-weight:600}.hint{font-size:10px;color:#8f8490;line-height:1.5;margin-top:13px}.upload{border:1px dashed #624858;border-radius:12px;padding:15px;margin-top:15px}.upload input{font-size:11px;padding:8px}.upload small{display:block;color:var(--muted);font-size:10px;margin-top:7px}.toast{color:var(--pink);font-size:11px;min-height:17px;margin-top:8px}
+@media(max-width:780px){main{padding:22px 14px}.top{margin-bottom:25px}.layout{grid-template-columns:1fr}.hero{margin:25px auto}.panel{padding:15px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="brand">✦ birlikte izle</div><div class="status" id="connection">Bağlantı bekleniyor</div></header>
+<section class="hero"><div class="eyebrow">mesafeler sadece bir ayrıntı</div><h1>Aynı anda,<br><i>aynı hikâyede.</i></h1><p>Bir filmi açın, aradaki kilometreleri unutun. Oynat, duraklat ve sohbet et — her şey birlikte.</p></section>
+<div class="layout">
+<section class="panel">
+<div class="screen" id="screen"><div class="empty" id="empty"><div class="moon">☾</div><h2>Bu gece ne izliyoruz?</h2><p>Odaya katılın ve bilgisayarınızdaki videoyu yükleyin.<br>Film başladığında ikinizin ekranı eş zamanlı ilerler.</p></div><video id="video" controls playsinline hidden></video></div>
+<div class="row controls"><span id="movieName" style="font-size:12px;color:var(--muted)">Henüz film seçilmedi</span><button class="btn" id="copy" disabled>Oda bağlantısını kopyala</button></div>
+<div class="upload"><label for="videoFile">BU GECEKİ FİLMİNİZ</label><div class="row"><input type="file" id="videoFile" accept="video/*,.mp4,.webm,.mov,.m4v,.ogg"><button class="btn primary" id="uploadBtn">Videoyu yükle</button></div><small>Video sunucuya yüklenir; odadaki diğer kişi de aynı dosyayı izler. Büyük dosyalar uzun sürebilir.</small><div class="toast" id="uploadStatus"></div></div>
+</section>
+<aside class="panel side">
+<h3>Birlikte bir oda açın</h3><p class="sub">Biriniz oda oluştursun, diğeri aynı kodla katılsın.</p>
+<div class="field"><label>İSMİN</label><input id="name" maxlength="24" placeholder="Örn. Deniz"></div>
+<div class="field"><label>ODA KODU</label><input id="room" maxlength="8" placeholder="Örn. AYISIGI"></div>
+<div class="row"><button class="btn primary" id="create">Oda oluştur</button><button class="btn" id="join">Odaya katıl</button></div>
+<div class="people"><span class="dot" id="peerDot"></span><span id="peerText">Henüz odaya bağlanmadınız</span></div>
+<div style="height:1px;background:var(--line);margin:16px 0"></div>
+<h3 style="font-size:18px">Küçük bir sohbet</h3><div class="chat" id="chat"><p class="msg" style="color:#8f8490">Birlikte izlerken burada konuşabilirsiniz…</p></div>
+<div class="row"><input id="message" placeholder="Bir şeyler yaz…" maxlength="500"><button class="btn" id="send">Gönder</button></div>
+<div class="hint">Not: Senkronizasyon, oda bağlantısı açıkken çalışır. En iyi sonuç için iki kişinin de aynı video/ses formatını destekleyen güncel bir tarayıcı kullanması önerilir.</div>
+<div class="toast" id="notice"></div>
+</aside></div></main>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket=io(); const $=id=>document.getElementById(id);
+const video=$("video"); let room="", joined=false, currentUrl="", suppress=false, lastSync=0;
+socket.on("connect",()=>$("connection").textContent="● Sunucuya bağlandı");
+socket.on("disconnect",()=>$("connection").textContent="Bağlantı kesildi");
+function say(t){$("notice").textContent=t; setTimeout(()=>$("notice").textContent="",4500)}
+function roomUrl(){return location.origin+location.pathname+"?room="+encodeURIComponent(room)}
+function joinRoom(code){room=code.toUpperCase(); if(!/^[A-Z0-9]{4,8}$/.test(room))return say("Oda kodu 4–8 harf veya rakam olmalı.");socket.emit("join-room",{room,name:$("name").value.trim()||"Misafir"});}
+$("create").onclick=()=>{const code=Math.random().toString(36).slice(2,8).toUpperCase();$("room").value=code;joinRoom(code)};
+$("join").onclick=()=>joinRoom($("room").value.trim());
+socket.on("room-ready",({state,members})=>{joined=true;$("copy").disabled=false;$("peerText").textContent=members===2?"İkiniz de odadasınız":"Oda hazır · diğer kişiyi bekliyor";$("peerDot").classList.toggle("on",members===2);say("Odaya katıldınız. Bağlantıyı diğer kişiyle paylaşın.");if(state?.url)loadVideo(state.url,state.name,false);});
+socket.on("presence",({count})=>{$("peerText").textContent=count===2?"İkiniz de odadasınız":count===1?"Oda hazır · diğer kişiyi bekliyor":"Oda boş";$("peerDot").classList.toggle("on",count===2)});
+socket.on("peer-joined",name=>say(name+" odaya katıldı. ❤️"));
+socket.on("peer-left",()=>say("Diğer kişi odadan ayrıldı."));
+socket.on("notice",say);
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(roomUrl());say("Oda bağlantısı kopyalandı.");}catch{say(roomUrl())}};
+function loadVideo(url,name,notify){currentUrl=url;$("empty").hidden=true;video.hidden=false;video.src=url;video.load();$("movieName").textContent=name||"Birlikte izlenen film";if(notify&&joined)socket.emit("media-event",{type:"load",url,name});}
+$("uploadBtn").onclick=async()=>{if(!joined)return say("Önce bir oda oluşturun veya odaya katılın.");const f=$("videoFile").files[0];if(!f)return say("Önce bir video dosyası seçin.");$("uploadBtn").disabled=true;$("uploadStatus").textContent="Video yükleniyor…";try{const data=new FormData();data.append("video",f);const r=await fetch("/upload",{method:"POST",body:data});const result=await r.json();if(!r.ok)throw Error(result.error||"Yükleme başarısız.");loadVideo(result.url,result.name,true);$("uploadStatus").textContent="Film odaya eklendi. İyi seyirler. ❤️";}catch(e){$("uploadStatus").textContent=e.message;}finally{$("uploadBtn").disabled=false;}};
+function emit(type,extra={}){if(joined&&!suppress)socket.emit("media-event",{type,time:video.currentTime,...extra});}
+video.addEventListener("play",()=>emit("play"));video.addEventListener("pause",()=>emit("pause"));video.addEventListener("seeked",()=>{if(Date.now()-lastSync>500)emit("seek")});
+socket.on("media-event",async p=>{if(p.type==="load"){loadVideo(p.url,p.name,false);return;}if(!video.src)return;suppress=true;try{if(p.type==="seek"&&Number.isFinite(p.time))video.currentTime=p.time;if(p.type==="play"){if(Number.isFinite(p.time)&&Math.abs(video.currentTime-p.time)>1.2)video.currentTime=p.time;await video.play().catch(()=>say("Oynatmak için ekrana dokunun."));}if(p.type==="pause"){if(Number.isFinite(p.time))video.currentTime=p.time;video.pause();}}finally{setTimeout(()=>suppress=false,250);lastSync=Date.now();}});
+function send(){const m=$("message").value.trim();if(!m||!joined)return;$("message").value="";socket.emit("chat-message",m);}
+$("send").onclick=send;$("message").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
+socket.on("chat-message",m=>{const p=document.createElement("p");p.className="msg";const b=document.createElement("b");b.textContent=m.name+": ";p.append(b,document.createTextNode(m.message));$("chat").append(p);$("chat").scrollTop=$("chat").scrollHeight;});
+const initial=new URLSearchParams(location.search).get("room");if(initial){$("room").value=initial.toUpperCase();setTimeout(()=>$("name").focus(),100);}
