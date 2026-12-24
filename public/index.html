@@ -35,7 +35,7 @@ main{max-width:1100px;margin:auto;padding:34px 22px 60px}.top{display:flex;justi
 </aside></div></main>
 <script src="/socket.io/socket.io.js"></script>
 <script>
-const socket=io(); const $=id=>document.getElementById(id);
+const socket=io({transports:["polling"],reconnection:true}); const $=id=>document.getElementById(id);
 const video=$("video"); let room="", joined=false, currentUrl="", suppress=false, lastSync=0;
 socket.on("connect",()=>$("connection").textContent="● Sunucuya bağlandı");
 socket.on("disconnect",()=>$("connection").textContent="Bağlantı kesildi");
